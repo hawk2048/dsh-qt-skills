@@ -17,6 +17,27 @@
 
 技能清单：`qt-cpp-review`、`qt-qml-review`、`qt-qml`、`qt-canvas2d`、`qt-ui-design`、`qt-qml-docs`、`qt-cpp-docs`、`qt-qml-profiler`、`qt-qml-test`、`qt-qml-test-run`、`qt-figma-token-extraction`、`qt-figma-component-generation`、`qt-cmake-project`。
 
+
+## 预设：qt-cockpit（v0.2.0 起）
+
+只注册技能时，Qt 技能在模型看来只是技能目录里的一批条目，要和其它几十个技能竞争注意力。`oh-my-dsh` 之所以能被稳定调用，是因为它装了 **agent preset**，persona 每轮注入系统提示，直接写着「做 Qt 工作前先加载哪个技能」。
+
+本包 v0.2.0 起提供同样的东西：`qt-cockpit` 预设。
+
+- 声明在 `cordis.patch.yml` 的 `preset-qt-cockpit` 行，`plugins` 列表由 `agent.cordis.yml` 生成；
+- persona 里是 10 条路由（写 QML → `qt-qml`、评审 → `qt-qml-review`、掉帧 → `qt-qml-profiler`……）；
+- 技能本身仍由 host 层的 `qt-skills` 行注册，预设里不重复挂目录。
+
+改 persona 的流程：
+
+```bash
+# 编辑 agent.cordis.yml 的 persona，然后
+python3 tools/sync_preset.py     # 或 npm run sync-preset
+node tests/smoke.mjs
+```
+
+启用方式：安装后在 DSH 的预设列表里选「Qt 6 座舱开发」，重启 DSH 生效。
+
 ## 安装
 
 ```bash

@@ -1,7 +1,7 @@
 {
   "name": "dsh-qt-skills",
-  "version": "0.1.1",
-  "description": "Qt 官方 agent-skills（13 个 Qt/QML 技能）打包为 DeepSeek Harness 插件，并附带 Qt 文档 MCP。",
+  "version": "0.2.0",
+  "description": "Qt 官方 agent-skills（13 个 Qt/QML 技能）打包为 DeepSeek Harness 插件：注册技能、挂 Qt 文档 MCP，并提供一个带技能路由 persona 的 qt-cockpit 预设。",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -15,7 +15,9 @@
     "cordis.patch.yml",
     "README.md",
     "LICENSE",
-    "LICENSE.upstream"
+    "LICENSE.upstream",
+    "agent.cordis.yml",
+    "tools"
   ],
   "engines": {
     "node": ">=20"
@@ -26,7 +28,8 @@
     }
   },
   "scripts": {
-    "test": "node tests/smoke.mjs"
+    "test": "node tests/smoke.mjs",
+    "sync-preset": "python3 tools/sync_preset.py"
   },
   "keywords": [
     "dsh",
