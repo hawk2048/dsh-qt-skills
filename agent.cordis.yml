@@ -1,4 +1,4 @@
-# The `qt-cockpit` agent preset: the standard coding agent, plus a Qt 6 skill
+# The `qt` agent preset: the standard coding agent, plus a Qt 6 skill
 # routing table in its persona.
 #
 # Why a preset and not just a skill pack: skills alone reach the model only as
@@ -7,7 +7,7 @@
 # an instruction rather than a menu entry.
 #
 # This file is the composition SOURCE. The live declaration is the
-# `preset-qt-cockpit` row in `cordis.patch.yml`, which the bundle installs; keep
+# `preset-qt` row in `cordis.patch.yml`, which the bundle installs; keep
 # the two in sync with `node tools/sync-preset.mjs`.
 #
 # It is a copy of the standard composition with two changes:

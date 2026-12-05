@@ -11,8 +11,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BEGIN = "          # >>> preset-qt-cockpit plugins (generated from agent.cordis.yml)"
-END = "          # <<< preset-qt-cockpit plugins"
+BEGIN = "          # >>> preset-qt plugins (generated from agent.cordis.yml)"
+END = "          # <<< preset-qt plugins"
 
 
 def main() -> int:

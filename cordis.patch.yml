@@ -28,23 +28,23 @@
     #        transport: stdio
     #        command: C:\Qt\6.12.0\msvc2022_64\bin\QmlPreviewMcpServer.exe
 
-    # 4) Qt 座舱预设：把 13 个 qt-* 技能写进 persona 的路由表。
+    # 4) Qt 开发预设：把 13 个 qt-* 技能写进 persona 的路由表。
     #    persona 每轮注入系统提示，技能目录只是菜单；只有写进 persona 才会像
     #    oh-my-dsh 那样被稳定加载。声明里的 plugins 由 tools/sync_preset.py
     #    从 agent.cordis.yml 生成，不要手改这一段。
-    - id: preset-qt-cockpit
+    - id: preset-qt
       name: '@deepseek-ai/dsh-agent-preset'
       config:
-        id: qt-cockpit
+        id: qt
         order: 30
-        name: "Qt 6 座舱开发"
+        name: "Qt 开发"
         description: >-
           面向 Qt 6 / QML / Qt Quick 3D 的开发预设。persona 里带技能路由表，命中即加载对应
           qt-* 技能（写 QML 用 qt-qml、评审用 qt-qml-review / qt-cpp-review、掉帧用
           qt-qml-profiler、测试用 qt-qml-test / qt-qml-test-run）。共 13 个技能。
         plugins:
-          # >>> preset-qt-cockpit plugins (generated from agent.cordis.yml)
-          # The `qt-cockpit` agent preset: the standard coding agent, plus a Qt 6 skill
+          # >>> preset-qt plugins (generated from agent.cordis.yml)
+          # The `qt` agent preset: the standard coding agent, plus a Qt 6 skill
           # routing table in its persona.
           #
           # Why a preset and not just a skill pack: skills alone reach the model only as
@@ -53,7 +53,7 @@
           # an instruction rather than a menu entry.
           #
           # This file is the composition SOURCE. The live declaration is the
-          # `preset-qt-cockpit` row in `cordis.patch.yml`, which the bundle installs; keep
+          # `preset-qt` row in `cordis.patch.yml`, which the bundle installs; keep
           # the two in sync with `node tools/sync-preset.mjs`.
           #
           # It is a copy of the standard composition with two changes:
@@ -327,4 +327,4 @@
             config:
               fetch: true
               searchTimeoutMs: 60000
-          # <<< preset-qt-cockpit plugins
+          # <<< preset-qt plugins
