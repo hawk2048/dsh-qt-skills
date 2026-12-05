@@ -1,6 +1,6 @@
 {
   "name": "dsh-qt-skills",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Qt 官方 agent-skills（13 个 Qt/QML 技能）打包为 DeepSeek Harness 插件：注册技能、挂 Qt 文档 MCP，并提供一个带技能路由 persona 的 qt 预设。",
   "type": "module",
   "main": "lib/index.js",
